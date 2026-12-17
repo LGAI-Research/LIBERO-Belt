@@ -13,7 +13,7 @@ export const MODELS = [
   {"model": "DynamicVLA", "input": "2 frames", "k": 3, "lat": 86.9, "sr": [94.2, 92.2, 62.0, 46.0, 70.6, 84.7, 39.2, 11.9, 22.5, 32.1]},
   {"model": "PUMA", "input": "5-frame flow", "k": 5, "lat": 166.1, "sr": [72.3, 85.5, 48.6, 62.6, 47.7, 65.9, 8.2, 1.8, 13.3, 15.0]},
   {"model": "πΔ (ours)", "input": "current frame + ΔI₂, ΔI₈", "k": 2, "lat": 69.9, "sr": [97.5, 94.3, 89.3, 67.2, 74.6, 85.9, 57.8, 64.5, 52.5, 47.5]},
-  {"model": "πΔ + RTC", "input": "current frame + ΔI₂, ΔI₈, with real-time chunking", "k": 2, "lat": 77.2, "sr": [98.0, 94.9, 89.6, 71.8, 76.1, 85.3, 57.8, 66.1, 50.8, 49.2]}
+  {"model": "πΔ + RTC", "input": "current frame + ΔI₂, ΔI₈", "k": 2, "lat": 77.2, "sr": [98.0, 94.9, 89.6, 71.8, 76.1, 85.3, 57.8, 66.1, 50.8, 49.2]}
 ];
 export const REAL = [
   {"model": "π0.5, 1 frame", "pick": [1, 7, 17, 25], "place": [6, 11, 8, 25], "progress": [0.61, 0.73]},
