@@ -123,10 +123,10 @@ const PLAYERS = {
     ['real-place-slow', 'Place, slow', 'πΔ puts the bottle into the bowl on the slow belt.'],
     ['real-place-medium', 'Place, medium', 'πΔ puts the brick into the bowl on the medium belt.'],
     ['real-place-fast', 'Place, fast', 'πΔ puts the lemon into the bowl on the fast belt.'],
-    ['rpair-pick-fast', 'Compare: Pick, fast', 'Same task, speed and object. Both policies succeed.'],
-    ['rpair-pick-medium', 'Compare: Pick, medium', 'Same task, speed and object. The one-frame π0.5 touches the brick but does not pick it up.'],
-    ['rpair-place-fast', 'Compare: Place, fast', 'Same task, speed and object. The one-frame π0.5 misses the bowl. Over all 18 trials on this belt it does better than πΔ, 8 against 5.'],
-    ['rpair-place-medium', 'Compare: Place, medium', 'Same task, speed and object. The one-frame π0.5 misses the bowl.']
+    ['rpair-pick-medium', 'Compare: Pick, medium', 'Same task, speed, target and object order. The one-frame π0.5 tries with both arms but never picks up the bottle.'],
+    ['rpair-place-slow', 'Compare: Place, slow', 'Same task, speed, target and object order. The one-frame π0.5 drops the brick on the belt beside the bowl.'],
+    ['rpair-place-medium', 'Compare: Place, medium', 'Same task, speed, target and object order. The one-frame π0.5 puts the bottle down next to the bowl.'],
+    ['rpair-place-fast', 'Compare: Place, fast', 'Same task, speed, target and object order. The one-frame π0.5 is still holding the brick when the bowl has passed. Over all 18 trials on this belt it does better than πΔ, 8 against 5.']
   ]
 };
 for (const box of document.querySelectorAll('[data-player]')) {
