@@ -10,7 +10,30 @@ $('copy').onclick = async () => {
   catch { getSelection().selectAllChildren($('bibtex')); $('copy').textContent = 'Selected'; }
 };
 
-// Opening: the letters of the title ride in one by one and line up, then the belt stops.
+// Opening: the letters of the title ride in one by one and line up, then the belt stops and a gripper lifts them.
+function lift(sign, name) {
+  const word = name.lastElementChild.getBoundingClientRect(), box = sign.getBoundingClientRect();
+  const size = parseFloat(getComputedStyle(name).fontSize), up = `translateY(${-3.6 * size}px)`, open = size * .14;
+  const down = new DOMMatrix(getComputedStyle(name).transform).f; // how far the word sits below its final place
+  const arm = el('span', 'arm', '<i class="link"></i><i class="hand"></i><i class="rail"></i><i class="finger l"></i><i class="finger r"></i>');
+  arm.setAttribute('aria-hidden', 'true');
+  Object.assign(arm.style, {left: word.left - box.left + 'px', width: word.width + 'px'});
+  sign.append(arm);
+  sign.style.overflow = 'visible';
+  const run = (node, frames) => node.animate(frames, {duration: 2300, fill: 'both'});
+  const at = (offset, y, easing = 'linear') => ({offset, transform: y, easing});
+  const low = `translateY(${down}px)`, ease = 'cubic-bezier(.4,0,.2,1)';
+  const finger = side => {
+    const out = `translateX(${side * open}px)`;
+    return [at(0, out), at(.34, out, ease), at(.42, 'none'), at(.70, 'none', ease), at(.77, out), at(1, out)];
+  };
+  const all = [
+    run(arm, [at(0, up, 'cubic-bezier(.2,.7,.3,1)'), at(.32, low), at(.46, low, ease), at(.64, 'none'), at(.78, 'none', 'cubic-bezier(.6,0,.8,.4)'), at(1, up)]),
+    run(arm.querySelector('.l'), finger(-1)), run(arm.querySelector('.r'), finger(1)),
+    run(name, [at(0, low), at(.46, low, ease), at(.64, 'none'), at(1, 'none')])
+  ];
+  return Promise.all(all.map(a => a.finished)).then(() => { arm.remove(); sign.style.overflow = ''; all.forEach(a => a.cancel()); });
+}
 async function opening() {
   const root = document.documentElement, sign = document.querySelector('.sign'), name = sign.querySelector('.name');
   if (!root.classList.contains('opening')) return;
@@ -40,6 +63,7 @@ async function opening() {
       belt.forEach(a => { a.playbackRate = (1 - f) ** 2; });
       if (f < 1) requestAnimationFrame(slow); else belt.forEach(a => a.pause());
     })(t0);
+    await lift(sign, name);
   } finally {
     name.textContent = text;
     root.classList.remove('opening');
@@ -48,14 +72,35 @@ async function opening() {
 opening();
 
 // Videos play only while they are on screen.
+// A cropped panel is judged by its tile, because most of its video lies outside the crop.
 const seen = new IntersectionObserver(list => {
   for (const {target, isIntersecting} of list) {
-    if (isIntersecting && !still.matches) target.play().catch(() => {});
-    else target.pause();
+    const video = target.matches('video') ? target : target.querySelector('video');
+    video.dataset.seen = isIntersecting && !still.matches ? '1' : '';
+    if (video.dataset.seen) video.play().catch(() => {});
+    else video.pause();
   }
 }, {threshold: 0.35});
-function watch(video) { if (still.matches) video.controls = true; seen.observe(video); }
+function watch(video) {
+  const crop = video.closest('.crop');
+  if (still.matches && !crop) video.controls = true;
+  seen.observe(crop || video);
+}
 document.querySelectorAll('video[data-auto]').forEach(watch);
+
+// Panels of the opening wall: hold the last frame for a moment, then start over.
+document.querySelectorAll('video[data-end]').forEach(video => {
+  let wait;
+  video.ontimeupdate = () => {
+    if (wait || video.currentTime < video.dataset.end) return;
+    video.pause();
+    wait = setTimeout(() => {
+      wait = 0;
+      video.currentTime = 0;
+      if (video.dataset.seen) video.play().catch(() => {});
+    }, 800);
+  };
+});
 
 const PLAYERS = {
   bench: [
@@ -63,7 +108,8 @@ const PLAYERS = {
     ['sim-speeds', 'Belt speed', 'The same Pick task at three of the five trained speeds. Speeds below 0.05 and above 0.25 m/s are used only for evaluation.'],
     ['sim-layouts', 'Layouts', 'Six layouts, and a start position on the belt that changes every episode.'],
     ['sim-objects', 'Objects', 'Six commanded objects in each family.'],
-    ['seq-2', 'Repetition', 'The scene holds N copies of the object and N baskets. The instruction does not say how many, so the policy has to see what is left.']
+    ['seq-2', 'Repetition', 'The scene holds N copies of the object and N baskets. The instruction does not say how many, so the policy has to see what is left.'],
+    ['seq-5', 'Five in a row', 'Two continuous rollouts with five objects and five baskets. Scenes in training hold at most three.']
   ],
   pairs: [
     ['pair-pick-trained-both', 'Pick, trained speed: both succeed', 'Pick at 0.25 m/s, the fastest trained speed.'],

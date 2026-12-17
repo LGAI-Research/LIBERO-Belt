@@ -15,9 +15,9 @@ sub{font-size:.7em;line-height:0}
 header{padding-top:56px}
 h1{margin:0;font-size:clamp(44px,8vw,84px);line-height:1;font-weight:800;letter-spacing:-.035em;color:var(--belt)}
 h1 .subtitle{display:block;margin-top:26px;max-width:24em;font-size:clamp(21px,3vw,31px);line-height:1.25;font-weight:600;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
-/* Title on a conveyor: the letters ride in once, then the belt stops (see app.js). */
-.sign{position:relative;display:block}
-.name{display:block;margin-bottom:-.047em;line-height:.86;font-kerning:none}
+/* Title on a conveyor: the letters ride in, the belt stops and a gripper lifts the word off it (see app.js). */
+.sign{--lift:.17em;position:relative;display:block}
+.name{display:block;margin-bottom:calc(var(--lift) - .047em);line-height:.86;font-kerning:none}
 .name b{display:inline-block;font-weight:inherit;transform-origin:0 94%;will-change:transform}
 .conveyor{position:relative;display:block;height:clamp(13px,.2em,17px);border:2.5px solid #c3ccc7;border-radius:9px;background:#0a5c33;overflow:hidden}
 .tread{position:absolute;inset:0 auto 0 0;width:208%;background:linear-gradient(90deg,#3d9a68 0 12%,#0c6b3c 12%) 0 0/1.4423% 100%}
@@ -27,7 +27,14 @@ h1 .subtitle{display:block;margin-top:26px;max-width:24em;font-size:clamp(21px,3
 /* Hidden until the first letter enters. If the script never runs, the title shows after 3 s. */
 .opening .sign{overflow-x:clip}
 .opening .name{visibility:hidden;animation:show 0s 3s forwards}
-.opening .name.go{visibility:visible}
+.opening .name.go{visibility:visible;transform:translateY(var(--lift))}
+.arm{position:absolute;top:0;pointer-events:none;will-change:transform}
+.arm i{position:absolute;box-sizing:border-box;border:2px solid #8fa097;background:#eef2f0}
+.arm .link{left:50%;bottom:calc(100% + .22em);width:.36em;height:3em;margin-left:-.18em;background:#dbe2de}
+.arm .hand{left:50%;bottom:calc(100% + .1em);width:1.5em;height:.26em;margin-left:-.75em;border-radius:.08em .08em 0 0}
+.arm .rail{left:-.2em;right:-.2em;bottom:100%;height:.12em;border-radius:.05em;background:#c3ccc7}
+.arm .finger{top:-.06em;width:.11em;height:.72em;border-radius:0 0 .05em .05em;background:#15201b;border-color:#15201b}
+.arm .finger.l{right:calc(100% - .02em)}.arm .finger.r{left:calc(100% + .03em)}
 @keyframes show{to{visibility:visible}}
 .authors{margin:24px 0 0;font-weight:600}
 .affil{margin:2px 0 0;color:var(--soft)}
@@ -38,6 +45,14 @@ h1 .subtitle{display:block;margin-top:26px;max-width:24em;font-size:clamp(21px,3
 .btn.primary:hover{background:#095430;color:#fff}
 .stage{margin:0;background:var(--stage);border-radius:12px;overflow:hidden}
 .stage video{display:block;width:100%;aspect-ratio:16/9}
+.wall{padding:clamp(12px,1.9vw,20px)}
+.axis{margin:0 0 10px;color:#fff;font-size:17px;font-weight:700;line-height:1.3}
+.tiles+.axis{margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,14px)}
+.tile p{margin:7px 0 0;color:#c6cfca;font-size:14px;font-weight:600;line-height:1.3}
+/* Each tile shows one panel of a 1280 x 720 clip: --x, --y is its corner and --w its width in pixels. */
+.crop{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#2a2e33}
+.stage .crop video{position:absolute;left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--w)*-100%);width:calc(1280/var(--w)*100%);max-width:none}
 .cap{margin:12px 0 0;color:var(--soft);font-size:15px;max-width:48em}
 section{padding:72px 0}
 .band{background:var(--band)}
@@ -98,5 +113,5 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .bib .btn{position:absolute;top:12px;right:12px}
 pre{margin:22px 0 0;padding:22px;border-radius:12px;background:var(--band);overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace}
 footer{padding:28px 0 52px;color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
-@media(max-width:760px){#belt text{font-size:32px}#belt .big{font-size:42px}.findings,.real-charts{grid-template-columns:1fr}.nav{gap:14px}.row{grid-template-columns:118px 1fr}.row .name{font-size:13.5px}section{padding:52px 0}.lat{padding:16px}.bib .btn{position:static;margin-top:16px}pre{margin-top:10px}}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile p{font-size:13px}#belt text{font-size:32px}#belt .big{font-size:42px}.findings,.real-charts{grid-template-columns:1fr}.nav{gap:14px}.row{grid-template-columns:118px 1fr}.row .name{font-size:13.5px}section{padding:52px 0}.lat{padding:16px}.bib .btn{position:static;margin-top:16px}pre{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

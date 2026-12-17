@@ -29,10 +29,23 @@
   <p class="authors">Jinhyung Kim, Dowon Kim, Jung Min Lee, Gunhee Lee, Hyunmin Lee, Jisung Kim, Sihaeng Lee, Seung Hwan Kim</p>
   <p class="affil">Physical Intelligence Lab, LG AI Research</p>
   <div class="cta"><a class="btn primary" href="https://arxiv.org/abs/2612.25945">Paper</a><a class="btn" href="#cite">BibTeX</a></div>
-  <figure class="stage hero">
-    <video data-auto muted loop playsinline preload="none" poster="assets/clips/seq-5.jpg" src="assets/clips/seq-5.mp4" aria-label="Two rollouts side by side, Pick and Place. In each, the policy fills five baskets in a row while the belt keeps moving"></video>
+  <figure class="stage wall" aria-label="Eight rollouts covering the two axes of the benchmark">
+    <p class="axis">The belt moves</p>
+    <div class="tiles">
+      <div class="tile"><div class="crop" style="--x:25;--y:210;--w:390"><video data-auto data-end="3.6" muted playsinline preload="none" poster="assets/clips/sim-speeds.jpg" src="assets/clips/sim-speeds.mp4" aria-label="Pick at a belt speed of 0.05 m/s"></video></div><p>Pick, 0.05 m/s</p></div>
+      <div class="tile"><div class="crop" style="--x:445;--y:210;--w:390"><video data-auto data-end="3.6" muted playsinline preload="none" poster="assets/clips/sim-speeds.jpg" src="assets/clips/sim-speeds.mp4" aria-label="Pick at a belt speed of 0.15 m/s"></video></div><p>Pick, 0.15 m/s</p></div>
+      <div class="tile"><div class="crop" style="--x:865;--y:210;--w:390"><video data-auto data-end="4.75" muted playsinline preload="none" poster="assets/clips/sim-speeds.jpg" src="assets/clips/sim-speeds.mp4" aria-label="Pick at a belt speed of 0.25 m/s"></video></div><p>Pick, 0.25 m/s</p></div>
+      <div class="tile"><div class="crop" style="--x:680;--y:120;--w:430"><video data-auto data-end="3.2" muted playsinline preload="none" poster="assets/clips/sim-families.jpg" src="assets/clips/sim-families.mp4" aria-label="Place into a basket that rides the belt"></video></div><p>Place, moving basket</p></div>
+    </div>
+    <p class="axis">The task repeats</p>
+    <div class="tiles">
+      <div class="tile"><div class="crop" style="--x:180;--y:180;--w:420"><video data-auto data-end="8.95" muted playsinline preload="none" poster="assets/clips/seq-2.jpg" src="assets/clips/seq-2.mp4" aria-label="Pick with two objects and two baskets"></video></div><p>Pick, two objects</p></div>
+      <div class="tile"><div class="crop" style="--x:680;--y:180;--w:420"><video data-auto data-end="8.25" muted playsinline preload="none" poster="assets/clips/seq-2.jpg" src="assets/clips/seq-2.mp4" aria-label="Place with two objects and two moving baskets"></video></div><p>Place, two objects</p></div>
+      <div class="tile"><div class="crop" style="--x:180;--y:180;--w:420"><video data-auto data-end="22.5" muted playsinline preload="none" poster="assets/clips/seq-5.jpg" src="assets/clips/seq-5.mp4" aria-label="Pick with five objects and five baskets"></video></div><p>Pick, five objects</p></div>
+      <div class="tile"><div class="crop" style="--x:680;--y:180;--w:420"><video data-auto data-end="21.4" muted playsinline preload="none" poster="assets/clips/seq-5.jpg" src="assets/clips/seq-5.mp4" aria-label="Place with five objects and five moving baskets"></video></div><p>Place, five objects</p></div>
+    </div>
   </figure>
-  <p class="cap">Two continuous rollouts of π<sub>Δ</sub>, our finetuned π<sub>0.5</sub>, one on Pick and one on Place: five objects, five baskets, and an instruction that never says how many. Training stops at three.</p>
+  <p class="cap">The two axes of the benchmark, shown with successful rollouts of π<sub>Δ</sub>, our finetuned π<sub>0.5</sub>, at twice the real speed. Above, one object at different belt speeds. In Place, the basket rides the belt. Below, the robot repeats the task until every object has its own basket. Training scenes hold at most three objects.</p>
 </header>
 
 <main>
