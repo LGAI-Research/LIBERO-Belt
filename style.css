@@ -50,9 +50,9 @@ h1 .subtitle{display:block;margin-top:26px;max-width:24em;font-size:clamp(21px,3
 .tiles+.axis{margin-top:18px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,14px)}
 .tile p{margin:7px 0 0;color:#c6cfca;font-size:14px;font-weight:600;line-height:1.3}
-/* Each tile shows one panel of a 1280 x 720 clip: --x, --y is its corner and --w its width in pixels. */
+/* Each tile shows one panel of a clip: --x, --y is its corner, --w its width and --v the width of the whole clip (1280 by default), in pixels. */
 .crop{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#2a2e33}
-.stage .crop video{position:absolute;left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--w)*-100%);width:calc(1280/var(--w)*100%);max-width:none}
+.stage .crop video{position:absolute;left:calc(var(--x)/var(--w)*-100%);top:calc(var(--y)/var(--w)*-100%);width:calc(var(--v,1280)/var(--w)*100%);max-width:none;aspect-ratio:var(--r,16/9)}
 .cap{margin:12px 0 0;color:var(--soft);font-size:15px;max-width:48em}
 section{padding:72px 0}
 .band{background:var(--band)}
