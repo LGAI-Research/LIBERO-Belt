@@ -112,12 +112,9 @@ const PLAYERS = {
     ['seq-5', 'Five in a row', 'Two continuous rollouts with five objects and five baskets. Scenes in training hold at most three.']
   ],
   pairs: [
-    ['pair-pick-trained-both', 'Pick, trained speed: both succeed', 'Pick at 0.25 m/s, the fastest trained speed.'],
-    ['pair-pick-trained-ours', 'Pick, trained speed: only πΔ', 'Pick at 0.25 m/s. The two-frame π0.5 misses the object and runs out of time.'],
-    ['pair-pick-fast-both', 'Pick, faster belt: both succeed', 'Pick on a belt faster than any in training.'],
-    ['pair-pick-fast-ours', 'Pick, faster belt: only πΔ', 'Pick on a belt faster than any in training. The two-frame π0.5 runs out of time.'],
-    ['pair-place-slow-both', 'Place, slower belt: both succeed', 'Place into a basket that moves slower than any in training.'],
-    ['pair-place-slow-ours', 'Place, slower belt: only πΔ', 'Place into a basket that moves slower than any in training. The two-frame π0.5 misses the basket.']
+    ['pair-pick-trained', 'Pick, trained speed', 'Pick at 0.25 m/s, the fastest trained speed. First both policies succeed. In the second episode the two-frame π0.5 misses the object and runs out of time.'],
+    ['pair-pick-fast', 'Pick, faster belt', 'Pick on a belt faster than any in training. First both policies succeed. In the second episode the two-frame π0.5 runs out of time.'],
+    ['pair-place-slow', 'Place, slower belt', 'Place into a basket that moves slower than any in training. First both policies succeed. In the second episode the two-frame π0.5 misses the basket.']
   ],
   real: [
     ['real-pick-slow', 'Pick, slow', 'πΔ picks the lemon from the slow belt.'],
