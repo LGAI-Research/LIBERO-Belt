@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving</title>
+<meta name="description" content="LIBERO-Belt puts LIBERO's tabletop tasks on a conveyor belt and charges every policy its own inference latency.">
+<link rel="icon" href="assets/img/icon.svg">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('opening')</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="Page">
+  <a class="brand" href="#top">LIBERO-Belt</a>
+  <div class="nav-links">
+    <a href="#benchmark">Benchmark</a><a href="#latency">Latency</a><a href="#results">Results</a><a href="#recipe">Recipe</a><a href="#robot">Real robot</a><a href="#cite">Cite</a>
+  </div>
+</nav>
+
+<header id="top" class="wrap">
+  <h1>
+    <span class="sign">
+      <span class="name">LIBERO-Belt</span>
+      <span class="conveyor" aria-hidden="true"><i class="tread"></i><i class="roller"></i><i class="roller end"></i></span>
+    </span>
+    <span class="subtitle">Benchmarking Vision-Language-Action Models When the World Keeps Moving</span>
+  </h1>
+  <p class="authors">Jinhyung Kim, Dowon Kim, Jung Min Lee, Gunhee Lee, Hyunmin Lee, Jisung Kim, Sihaeng Lee, Seung Hwan Kim</p>
+  <p class="affil">Physical Intelligence Lab, LG AI Research</p>
+  <div class="cta"><a class="btn primary" href="https://arxiv.org/abs/2612.25945">Paper</a><a class="btn" href="#cite">BibTeX</a></div>
+  <figure class="stage hero">
+    <video data-auto muted loop playsinline preload="none" poster="assets/clips/seq-5.jpg" src="assets/clips/seq-5.mp4" aria-label="Two rollouts side by side, Pick and Place. In each, the policy fills five baskets in a row while the belt keeps moving"></video>
+  </figure>
+  <p class="cap">Two continuous rollouts of π<sub>Δ</sub>, our finetuned π<sub>0.5</sub>, one on Pick and one on Place: five objects, five baskets, and an instruction that never says how many. Training stops at three.</p>
+</header>
+
+<main>
+<section class="wrap lead">
+  <p>Most tabletop benchmarks for robot policies hold still: nothing moves until the robot moves it, and each task is done once. On a production line, parts keep arriving while the model is still thinking. LIBERO-Belt measures how vision-language-action models cope with that.</p>
+  <ol class="findings">
+    <li><b>A second frame helps most.</b> Giving the model one extra image, 80&nbsp;ms old, is the largest single improvement we measure on two of the three models we retrain.</li>
+    <li><b>Latency reorders the models.</b> VLANeXt ranks third of six at the smallest delay and last at its own measured latency.</li>
+    <li><b>Generalization is narrow.</b> Success drops sharply on belts just outside the trained speeds and on scenes with one or two more objects than in training.</li>
+  </ol>
+</section>
+
+<section id="benchmark" class="wrap">
+  <h2>Two ways to keep the world moving</h2>
+  <p class="intro">The benchmark adds a conveyor belt to LIBERO's objects and Franka tabletop. Belt contact is simulated physics, so a clumsy grasp can push, tip or drag what it touches.</p>
+  <div class="player" data-player="bench"></div>
+  <a class="fig" href="assets/img/fig_scenes_v4_lean.png"><img loading="lazy" width="2000" height="913" src="assets/img/fig_scenes_v4_lean.png" alt="The moving-object axis covers belt speeds from 0 to 0.30 m/s with 0.05 to 0.25 trained. The repetition axis covers one to five instances with one to three trained, plus a belt pause."></a>
+  <p class="cap">Shaded ranges are held out from training. The twelve training suites hold 4,320 demonstrations.</p>
+</section>
+
+<section id="latency" class="band"><div class="wrap">
+  <h2>The belt does not wait for the model</h2>
+  <p class="intro">Each policy runs as an asynchronous server. We measure its inference latency on one GPU, round it up to whole 40&nbsp;ms control steps, and let the simulated world advance by that much before a new action can start. Pick a model to see how far the belt travels in that time.</p>
+  <div class="lat">
+    <div class="lat-controls">
+      <label>Model<select id="lat-model"></select></label>
+      <label>Belt speed <output id="lat-speed-out"></output><input id="lat-speed" type="range" min="0.05" max="0.30" step="0.05" value="0.25"></label>
+      <button id="lat-replay" class="btn">Replay</button>
+    </div>
+    <svg id="belt" viewBox="0 0 900 230" role="img" aria-labelledby="belt-desc"></svg>
+    <p id="belt-desc" class="belt-desc" aria-live="polite"></p>
+    <p class="cap">Drawn to scale along the belt and slowed down eight times. Distance = nominal belt speed × charged delay. Success is each model's mean over Pick and Place on the five trained belt speeds.</p>
+  </div>
+  <a class="fig" href="assets/img/fig_axes_bench.png"><img loading="lazy" width="2000" height="800" src="assets/img/fig_axes_bench.png" alt="Success of the six general-purpose models against delay index, belt speed and number of instances."></a>
+  <p class="cap">The six general-purpose models against delay, belt speed and repetition. Diamonds mark the delay each model is charged.</p>
+</div></section>
+
+<section id="results" class="wrap">
+  <h2>Results</h2>
+  <p class="intro">Success rate at each model's own measured latency. Choose one of the ten evaluation settings.</p>
+  <div class="chips" id="settings" role="group" aria-label="Evaluation setting"></div>
+  <div class="chart" id="chart"></div>
+  <div class="legend"><span><i class="k ours"></i>π<sub>Δ</sub> (ours)</span><span><i class="k two"></i>two-frame π<sub>0.5</sub>, the strongest VLA baseline on average</span><span><i class="k rest"></i>other models</span></div>
+  <details class="table"><summary>All numbers as a table</summary><div class="scroll" id="table"></div></details>
+  <p class="note">Averaged over the ten settings, π<sub>Δ</sub> reaches 73.1%, 13.7 points above the two-frame π<sub>0.5</sub>. PUMA is trained without the future-prediction objective of its released recipe. We also ran four world-model policies (App.&nbsp;D of the paper). SANA-Robot comes close at 72.4% and is ahead of π<sub>Δ</sub> in four settings.</p>
+</section>
+
+<section id="recipe" class="band"><div class="wrap">
+  <h2>A small recipe on a public model</h2>
+  <p class="intro">π<sub>Δ</sub> is the public π<sub>0.5</sub> with four changes: two extra input images that show only what moved, a rank-64 LoRA finetune, two sampling steps instead of ten, and a faster serving path. Latency falls to 69.9&nbsp;ms, which is two control steps.</p>
+  <a class="fig narrow" href="assets/img/fig_system_1col.png"><img loading="lazy" width="1500" height="973" src="assets/img/fig_system_1col.png" alt="Inputs are the base view, two differenced images and the wrist view. The image encoder and action expert are trained and the language model is frozen behind LoRA adapters."></a>
+  <h3>Same scene, two policies</h3>
+  <div class="player" data-player="pairs"></div>
+  <p class="cap">Selected episodes: for each setting, one where both policies succeed and one where only π<sub>Δ</sub> does. The chart above gives the full rates.</p>
+  <a class="fig" href="assets/img/fig_axes_recipe.png"><img loading="lazy" width="2000" height="800" src="assets/img/fig_axes_recipe.png" alt="Success of the recipe, one- and two-frame π0.5, DynamicVLA and PUMA against delay, belt speed and number of instances."></a>
+</div></section>
+
+<section id="robot" class="wrap">
+  <h2>On a real conveyor belt</h2>
+  <p class="intro">We finetuned the policies on 324 teleoperated demonstrations and ran them on a ROBOTIS FFW-SG2 at three belt speeds, 54 trials per task. The view is from the robot's head camera, with the surroundings blurred.</p>
+  <div class="player" data-player="real" data-start="real-pick-fast"></div>
+  <div class="real-charts" id="real"></div>
+  <details class="table"><summary>Successes per belt speed</summary><div class="scroll" id="real-table"></div></details>
+  <p class="note">π<sub>Δ</sub> has the most successes on both tasks. Its lead over the one-frame π<sub>0.5</sub> is not statistically significant with 54 trials (Fisher p&nbsp;=&nbsp;0.12 and 0.18), and on the fast belt the one-frame model does better: 17 against 15 on Pick and 8 against 5 on Place. The two-frame π<sub>0.5</sub> is an added control. Clips are selected episodes.</p>
+</section>
+
+<section id="cite" class="wrap">
+  <h2>Citation</h2>
+  <div class="bib"><button class="btn" id="copy">Copy</button><pre id="bibtex">@misc{kim2026liberobelt,
+  title  = {LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving},
+  author = {Jinhyung Kim and Dowon Kim and Jung Min Lee and Gunhee Lee and
+            Hyunmin Lee and Jisung Kim and Sihaeng Lee and Seung Hwan Kim},
+  year   = {2026},
+  eprint = {2612.25945},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.25945}
+}</pre></div>
+  <h3 id="credits">Asset credits</h3>
+  <p class="note credits">The simulated scenes are built on <a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a> (<a href="https://arxiv.org/abs/2306.03310">Liu et al., 2023</a>). The grocery objects come from NVIDIA's <a href="https://github.com/swtyree/hope-dataset">HOPE</a> dataset (<a href="https://arxiv.org/abs/2203.05701">Tyree et al., 2022</a>), licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The baskets come from <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/">Google Scanned Objects</a> (<a href="https://arxiv.org/abs/2204.11918">Downs et al., 2022</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page shows rendered images and videos only and contains no 3D files.</p>
+</section>
+</main>
+<footer class="wrap">Physical Intelligence Lab, LG AI Research</footer>
+</body>
+</html>
