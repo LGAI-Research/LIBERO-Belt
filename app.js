@@ -173,7 +173,6 @@ function setting(s) {
 }
 SETTINGS.forEach((s, i) => { const b = el('button', '', s); b.onclick = () => setting(i); $('settings').append(b); });
 setting(2);
-$('table').innerHTML = `<table><thead><tr><th>Model</th><th>Input</th><th>Latency (ms)</th><th>k</th>${SETTINGS.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>${MODELS.map(m => `<tr><td>${pi(m.model)}</td><td>${m.input}</td><td>${m.lat}</td><td>${m.k}</td>${m.sr.map(v => `<td>${v.toFixed(1)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 const rkind = n => n === 'πΔ (ours)' ? 'ours' : n === 'π0.5, 2 frames' ? 'two' : '';
 for (const [task, name] of [['pick', 'Pick'], ['place', 'Place']]) {
@@ -184,7 +183,6 @@ for (const [task, name] of [['pick', 'Pick'], ['place', 'Place']]) {
     tip: `<b>${pi(m.model)}</b>: ${m[task][3]} of 54<br>Slow ${m[task][0]}, medium ${m[task][1]}, fast ${m[task][2]} (of 18 each)`
   })), 54, v => v);
 }
-$('real-table').innerHTML = `<table><thead><tr><th>Policy</th>${['Pick', 'Place'].map(t => ['slow', 'medium', 'fast', 'all'].map(s => `<th>${t}, ${s}</th>`).join('')).join('')}<th>Pick progress</th><th>Place progress</th></tr></thead><tbody>${REAL.map(m => `<tr><td>${pi(m.model)}</td>${[...m.pick, ...m.place].map(v => `<td>${v}</td>`).join('')}${m.progress.map(v => `<td>${v.toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 // How far the belt moves during one inference.
 const NS = 'http://www.w3.org/2000/svg';

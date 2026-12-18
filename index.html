@@ -89,7 +89,6 @@
   <div class="chips" id="settings" role="group" aria-label="Evaluation setting"></div>
   <div class="chart" id="chart"></div>
   <div class="legend"><span><i class="k ours"></i>π<sub>Δ</sub> (ours)</span><span><i class="k two"></i>two-frame π<sub>0.5</sub>, the strongest VLA baseline on average</span><span><i class="k rest"></i>other models</span></div>
-  <details class="table"><summary>All numbers as a table</summary><div class="scroll" id="table"></div><p class="cap">+ RTC adds real-time chunking at inference. The model and its inputs are the same as π<sub>Δ</sub>.</p></details>
   <p class="note">Averaged over the ten settings, π<sub>Δ</sub> reaches 73.1%, 13.7 points above the two-frame π<sub>0.5</sub>. PUMA is trained without the future-prediction objective of its released recipe. We also ran four world-model policies (App.&nbsp;D of the paper). SANA-Robot comes close at 72.4% and is ahead of π<sub>Δ</sub> in four settings.</p>
 </section>
 
@@ -108,7 +107,6 @@
   <p class="intro">We finetuned the policies on 324 teleoperated demonstrations and ran them on a ROBOTIS FFW-SG2 at three belt speeds, 54 trials per task. The view is from the robot's head camera, with the surroundings blurred.</p>
   <div class="player" data-player="real" data-start="real-pick-fast"></div>
   <div class="real-charts" id="real"></div>
-  <details class="table"><summary>Successes per belt speed</summary><div class="scroll" id="real-table"></div></details>
   <p class="note">π<sub>Δ</sub> has the most successes on both tasks. Its lead over the one-frame π<sub>0.5</sub> is not statistically significant with 54 trials (Fisher p&nbsp;=&nbsp;0.12 and 0.18), and on the fast belt the one-frame model does better: 17 against 15 on Pick and 8 against 5 on Place. The two-frame π<sub>0.5</sub> is an added control. Clips are selected episodes, and the comparisons were chosen to show cases where only π<sub>Δ</sub> succeeds.</p>
 </section>
 
