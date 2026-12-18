@@ -121,7 +121,7 @@ const PLAYERS = {
     ['real-pick-medium', 'Pick, medium', 'πΔ picks the bottle from the medium belt.'],
     ['real-pick-fast', 'Pick, fast', 'πΔ picks the brick from the fast belt.'],
     ['real-place-slow', 'Place, slow', 'πΔ puts the bottle into the bowl on the slow belt.'],
-    ['real-place-medium', 'Place, medium', 'πΔ puts the brick into the bowl on the medium belt.'],
+    ['real-place-medium-v2', 'Place, medium', 'πΔ puts the brick into the bowl on the medium belt.'],
     ['real-place-fast', 'Place, fast', 'πΔ puts the lemon into the bowl on the fast belt.'],
     ['rpair-pick-medium', 'Compare: Pick, medium', 'Same task, speed, target and object order. The one-frame π0.5 tries with both arms but never picks up the bottle.'],
     ['rpair-place-slow', 'Compare: Place, slow', 'Same task, speed, target and object order. The one-frame π0.5 drops the brick on the belt beside the bowl.'],
